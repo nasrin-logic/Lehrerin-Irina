@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Liebe Frau Irina, Vielen Dank für alles!🌷🌷🌷</title>
+<title>Liebe Lehrerin Irina, Vielen Dank für alles!🌷🌷🌷</title>
 <style>
   :root{
     --bg-top:#050b12;
@@ -20,16 +20,11 @@
   }
   .stage{
     position:relative;
-    width:100%;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:flex-start;
-    padding-top:6vh;
-    box-sizing:border-box;
+    width:100vw;
+    height:100dvh;
+    overflow:hidden;
   }
-  .sparkles{ position:absolute; inset:0; pointer-events:none; }
+  .sparkles{ position:absolute; inset:0; pointer-events:none; z-index:1; }
   .spark{
     position:absolute;
     border-radius:50%;
@@ -40,11 +35,22 @@
     0%,100%{opacity:0; transform:scale(0.5);}
     50%{opacity:1; transform:scale(1.2);}
   }
-  svg{
-    width:min(92vw, 105vh, 620px);
-    height:auto;
-    overflow:visible;
-    margin-top:-2vh;
+  .flower-wrap{
+    position:absolute;
+    top:14%;
+    left:0;
+    right:0;
+    bottom:0;
+    width:100%;
+    height:86%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .flower-wrap svg{
+    display:block;
+    width:100%;
+    height:100%;
   }
 
   .grass-blade{
@@ -121,22 +127,32 @@
   @keyframes coreIn{ to{ opacity:1; } }
 
   .caption{
-    position:static;
+    position:absolute;
+    top:0;
+    left:0;
     width:100%;
+    height:14%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
     text-align:center;
     color:#f2f2f2;
     font-family:'Georgia', serif;
     letter-spacing:0.5px;
     text-shadow:0 2px 12px rgba(0,0,0,0.6);
+    z-index:3;
+    box-sizing:border-box;
+    padding:0 4vw;
   }
   .caption .line1{
     display:block;
-    font-size:clamp(20px, 4vw, 32px);
+    font-size:clamp(24px, 5.5vw, 40px);
   }
   .caption .line2{
     display:block;
-    margin-top:0.35em;
-    font-size:clamp(20px, 4vw, 32px);
+    margin-top:0.3em;
+    font-size:clamp(24px, 5.5vw, 40px);
   }
 </style>
 </head>
@@ -145,10 +161,11 @@
   <div class="sparkles" id="sparkles"></div>
   <div class="caption">
     <span class="line1">Liebe Lehrerin Irina,</span>
-    <span class="line2">Vielen Dank für alles! 🌷🌷🌷</span>
+    <span class="line2">Vielen Dank für alles! Du bist die beste Lehrerin, die ich je kennengelernt habe❤️🌷🌷🌷</span>
   </div>
 
-  <svg id="scene" viewBox="0 0 460 420" xmlns="http://www.w3.org/2000/svg">
+  <div class="flower-wrap">
+  <svg id="scene" viewBox="0 0 460 420" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <radialGradient id="petalGrad" cx="50%" cy="25%" r="85%">
         <stop offset="0%" stop-color="#ffffff"/>
@@ -222,6 +239,7 @@
       <g class="flower-head" data-cx="376" data-cy="260" data-petal-len="34" data-petal-w="30" data-core-r="7"   data-start="1.60"></g>
     </g>
   </svg>
+  </div>
 </div>
 
 <script>
